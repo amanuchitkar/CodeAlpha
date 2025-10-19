@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Board Platform - API Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #007bff;
+            margin-top: 30px;
+        }
+        .endpoint {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .get { background-color: #28a745; }
+        .post { background-color: #007bff; }
+        .put { background-color: #ffc107; }
+        .delete { background-color: #dc3545; }
+        .url {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            border-left: 3px solid #007bff;
+            margin: 10px 0;
+        }
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .description {
+            color: #666;
+            margin: 10px 0;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Job Board Platform - API Documentation</h1>
+    
+    <div class="note">
+        <strong>Base URL:</strong> http://localhost:8000/api/
+    </div>
+
+    <h2>📊 API Documentation Links</h2>
+    <div class="endpoint">
+        <p><strong>Swagger UI:</strong> <a href="http://localhost:8000/swagger/" target="_blank">http://localhost:8000/swagger/</a></p>
+        <p><strong>ReDoc:</strong> <a href="http://localhost:8000/redoc/" target="_blank">http://localhost:8000/redoc/</a></p>
+        <p><strong>Admin Panel:</strong> <a href="http://localhost:8000/admin/" target="_blank">http://localhost:8000/admin/</a></p>
+    </div>
+
+    <h2>👔 Employers API</h2>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/employers/</div>
+        <div class="description">List all employers</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/employers/</div>
+        <div class="description">Create new employer profile</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/employers/{id}/</div>
+        <div class="description">Get employer details</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/employers/me/</div>
+        <div class="description">Get current user's employer profile (requires authentication)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/employers/{id}/jobs/</div>
+        <div class="description">Get all jobs posted by an employer</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/employers/{id}/statistics/</div>
+        <div class="description">Get employer statistics</div>
+    </div>
+
+    <h2>💼 Jobs API</h2>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/jobs/</div>
+        <div class="description">List all jobs (supports filtering)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/jobs/</div>
+        <div class="description">Create new job listing (employers only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/jobs/{id}/</div>
+        <div class="description">Get job details</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/jobs/search/</div>
+        <div class="description">Advanced job search with filters (q, job_type, experience_level, location, is_remote, min_salary, max_salary)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/jobs/{id}/applications/</div>
+        <div class="description">Get all applications for a job (employer only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/jobs/{id}/toggle_active/</div>
+        <div class="description">Toggle job active status (employer only)</div>
+    </div>
+
+    <h2>👤 Candidates API</h2>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/candidates/</div>
+        <div class="description">List all candidates</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/candidates/</div>
+        <div class="description">Create new candidate profile</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/candidates/{id}/</div>
+        <div class="description">Get candidate details</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/candidates/me/</div>
+        <div class="description">Get current user's candidate profile (requires authentication)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/candidates/{id}/upload_resume/</div>
+        <div class="description">Upload resume (candidate only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method delete">DELETE</span>
+        <div class="url">/api/candidates/{id}/delete_resume/</div>
+        <div class="description">Delete resume (candidate only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/candidates/{id}/applications/</div>
+        <div class="description">Get candidate's applications (candidate only)</div>
+    </div>
+
+    <h2>📝 Applications API</h2>
+    
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/applications/</div>
+        <div class="description">List applications (filtered by user role)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/applications/</div>
+        <div class="description">Submit job application (candidates only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/applications/{id}/</div>
+        <div class="description">Get application details</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method put">PUT</span>
+        <div class="url">/api/applications/{id}/</div>
+        <div class="description">Update application status (employer only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method delete">DELETE</span>
+        <div class="url">/api/applications/{id}/</div>
+        <div class="description">Withdraw application (candidate only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/applications/my_applications/</div>
+        <div class="description">Get user's applications</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <div class="url">/api/applications/statistics/</div>
+        <div class="description">Get application statistics</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/applications/{id}/shortlist/</div>
+        <div class="description">Shortlist application (employer only)</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <div class="url">/api/applications/{id}/reject/</div>
+        <div class="description">Reject application (employer only)</div>
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong> Most endpoints require authentication. Use the Django admin panel or API to create user accounts.
+    </div>
+</body>
+</html>
